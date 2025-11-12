@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba de Gráfico</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+    }
+
+    canvas {
+      background: #222;
+      border-radius: 12px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Gráfico de prueba</h2>
+  <canvas id="grafico" width="500" height="300"></canvas>
+
+  <script>
+    // Datos de ejemplo
+    const etiquetas = ['Enero', 'Febrero', 'Marzo', 'Abril'];
+    const valores = [10, 15, 7, 20];
+
+    const ctx = document.getElementById('grafico').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: etiquetas,
+        datasets: [{
+          label: 'Producción (unidades)',
+          data: valores,
+          backgroundColor: '#00ffcc',
+          borderColor: '#00cc99',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#fff' },
+            grid: { color: '#333' }
+          },
+          x: {
+            ticks: { color: '#fff' },
+            grid: { color: '#333' }
+          }
+        },
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

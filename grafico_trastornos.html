@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico Trastornos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #chartContainer {
+            width: 100%;
+            max-width: 600px;
+            height: 320px;
+        }
+    </style>
+</head>
+<body>
+    <div id="chartContainer">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        
+        const myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Ansiedad', 'Depresión', 'Estrés', 'TDAH', 'Fobias', 'TOC'],
+                datasets: [{
+                    label: 'Casos Detectados',
+                    data: [45, 38, 32, 25, 18, 12],
+                    backgroundColor: [
+                        'rgba(230, 57, 70, 0.8)',
+                        'rgba(247, 127, 0, 0.8)',
+                        'rgba(252, 191, 73, 0.8)',
+                        'rgba(69, 123, 157, 0.8)',
+                        'rgba(42, 157, 143, 0.8)',
+                        'rgba(131, 56, 236, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(230, 57, 70, 1)',
+                        'rgba(247, 127, 0, 1)',
+                        'rgba(252, 191, 73, 1)',
+                        'rgba(69, 123, 157, 1)',
+                        'rgba(42, 157, 143, 1)',
+                        'rgba(131, 56, 236, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(29, 53, 87, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        padding: 12,
+                        borderRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Casos: ' + context.parsed.y;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#1d3557',
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(69, 123, 157, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#1d3557',
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1500,
+                    easing: 'easeInOutQuart'
+                }
+            }
+        });
+    </script>
+</body>
+</html>
